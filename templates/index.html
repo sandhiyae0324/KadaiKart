@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KadaiKart - Home</title>
+    <link rel = "stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <div class="header">
+        <h1>KadaiKart</h1>
+        <p>Smart Grocery Management System</p>
+        <a href="/login">Login</a>
+    </div>
+
+    <h2 class="title">Available Grocery Items</h2>
+
+    <div class="item-box">
+          {% for item in items %}
+          <div class="card">
+            <h3>{{ item.name}}</h3>
+            <p class="price">Rs{{item.price}} / {{ item.unit }}</p>
+            <button>Add to Cart</button>
+          </div>
+          {% endfor %}
+    </div>
+</body>
+</html>
+
