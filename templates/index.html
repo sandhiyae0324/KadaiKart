@@ -20,7 +20,7 @@
           <div class="card">
             <h3>{{ item.name}}</h3>
             <p class="price">Rs{{item.price}} / {{ item.unit }}</p>
-            <button>Add to Cart</button>
+            <a href="/add/{{ item.id }}"><button>Add to Cart</button></a>
           </div>
           {% endfor %}
     </div>

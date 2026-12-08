@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - KadaiKart</title>
+    <style>
+        body{
+            font-family: Arial;
+            text-align:center;
+            background:#fff7ed;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: #ff6b00;">Your Cart</h1>
+    {% if cart_items %}
+        {% for item in cart_items %}
+             <p>{{ item.name }} - Rs. {{ item.price }}</p>
+        {% endfor %}
+        <h2>Total: Rs. {{ total }}</h2>
+    {% else %}
+        <p>Cart empty!</p>
+    {% endif %}
+    <a href="/">Back to Shop</a>
+</body>
+</html>
