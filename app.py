@@ -1,4 +1,4 @@
-from flask import Flask, render_template, session, redirect
+from flask import Flask, render_template, session, redirect, request
 
 app = Flask(__name__)
 app.secret_key = "kadiakart123"
@@ -18,7 +18,10 @@ def home():
         {"id": 10, "name": "Soap", "price": 35, "unit": "1Pc"}
     ]
     cart = session.get("cart", [])
-    return render_template('index.html', items=items, cart_count=len(cart))
+    search = request.args.get('search', '')
+    if search:
+        items =[p for p in items if search.lower() in p['name'].lower()]
+    return render_template('index.html', items=items, cart_count=len(cart), search=search)
 
 @app.route('/add/<int:item_id>')
 def add_to_cart(item_id):
