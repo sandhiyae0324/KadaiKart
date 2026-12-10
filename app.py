@@ -3,6 +3,8 @@ from flask import Flask, render_template, session, redirect, request
 app = Flask(__name__)
 app.secret_key = "kadiakart123"
 
+used_users = set()
+
 @app.route('/')
 def home():
     items = [
@@ -49,8 +51,20 @@ def cart_page():
     total = sum(item["price"] for item in cart_items)
     return render_template('cart.html', cart_items=cart_items, total=total)
 
-@app.route('/login')
+@app.route('/login', methods=['GET', 'POST'])
 def login():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+
+        if "@" not in username or "." not in username or len(password)<4:
+            return render_template('login.html', error="Please enter valid username and password!")
+        
+        if username in used_users:
+            return render_template('login.html', error="This Email ID is already used!")
+        
+        used_users.add(username)
+        return redirect('/')
     return render_template('login.html')
 
 if __name__ == '__main__':
