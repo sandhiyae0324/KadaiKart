@@ -43,16 +43,16 @@
         <h2>Welcome Back</h2>
 
         {% if error %}
-        <p style="color: red;">{{ error }}</p>
+        <p style="color: rgb(143, 10, 10); font-size:12px;">{{ error }}</p>
         {% endif %}
     <form method="POST" action="/login">
         
         <input type="text" name="username" placeholder="Username" required style="width: 100%; height: 46px; box-sizing: border-box; background: white; border: 1px solid #ccc; border-radius: 8px; padding: 0 12px;">
         <br>
-        <div style="display: flex; width:100%; height: 46px; margin: auto; background: white; border: 1px solid #ccc; border-radius: 8px; padding: 0 12px; box-sizing: border-box;">
+        <div style="position: relative; width:100%; margin: auto;">
         
-        <input type="password" id="password" name="password" placeholder="Password" required style="width: 100%; height: 46px;flex: 1; border: none; outline: none;">
-        <span onclick="togglePassword()" style="cursor: pointer;">👁</span>
+        <input type="password" id="password" name="password" placeholder="Password" required style="width: 100%; height: 46px; box-sizing: border-box; background: white; border: 1px solid #ccc; border-radius: 8px; padding: 0 12px;">
+        <span onclick="togglePassword()" style="position:absolute; right:12px; top:0; bottom:0; margin:auto; height:20px; line-height:20px; cursor: pointer;">👁</span>
         </div>
         
         

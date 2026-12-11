@@ -25,12 +25,14 @@ def home():
         items =[p for p in items if search.lower() in p['name'].lower()]
     return render_template('index.html', items=items, cart_count=len(cart), search=search)
 
-@app.route('/add/<int:item_id>')
+
+
+@app.route('/add_to_cart/<int:item_id>')
 def add_to_cart(item_id):
-    cart = session.get("cart", [])
+    cart = session.get('cart', [])
     cart.append(item_id)
-    session["cart"] = cart
-    return redirect("/")
+    session['cart'] = cart
+    return redirect('/')    
 
 @app.route('/cart')
 def cart_page():
@@ -47,9 +49,35 @@ def cart_page():
         {"id": 10, "name": "Soap", "price": 35, "unit": "1Pc"}
     ]
     cart_ids = session.get("cart", [])
-    cart_items =[item for item in items if item["id"] in cart_ids]
-    total = sum(item["price"] for item in cart_items)
-    return render_template('cart.html', cart_items=cart_items, total=total)
+    cart_items = []
+    for item in items:
+        count = cart_ids.count(item["id"])
+        if count > 0:
+            new_item = item.copy()
+            new_item["qty"] = count
+            new_item["total"]= item["price"] * count
+            cart_items.append(new_item)
+    total = sum(item["total"] for item in cart_items)
+    return render_template("cart.html", cart_items=cart_items, total=total)
+
+
+@app.route('/update_quantity/<int:item_id>/<action>')
+def update_quantity(item_id, action):
+    cart = session.get('cart', [])
+    if action == 'plus':
+        cart.append(item_id)
+    elif action == 'minus':
+        if item_id in cart:
+            cart.remove(item_id)
+    session['cart'] = cart
+    return redirect('/cart')
+
+@app.route('/remove/<int:item_id>')
+def remove_item(item_id):
+    cart = session.get('cart', [])
+    cart = [i for i in cart if i != item_id]
+    session['cart'] = cart
+    return redirect('/cart')    
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():

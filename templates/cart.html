@@ -16,8 +16,13 @@
     <h1 style="color: #ff6b00;">Your Cart</h1>
     {% if cart_items %}
         {% for item in cart_items %}
-             <p>{{ item.name }} - Rs. {{ item.price }}</p>
+             <p>{{ item.name }} - Rs. {{ item.price }} * {{ item.qty }} = Rs. {{ item.total }}
+                <a href="/update_quantity/{{ item.id }}/minus"> - </a>
+                <a href="/update_quantity/{{ item.id }}/minus"> + </a>
+                <a href="/update_quantity/{{ item.id }}/minus"> Remove </a>
+             </p>
         {% endfor %}
+        
         <h2>Total: Rs. {{ total }}</h2>
     {% else %}
         <p>Cart empty!</p>
