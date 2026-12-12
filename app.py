@@ -95,6 +95,18 @@ def login():
         return redirect('/')
     return render_template('login.html')
 
+@app.route('/checkout')
+def checkout():
+    return render_template('checkout.html')
+
+@app.route('/place_order', methods=['POST'])
+def place_order():
+    name= request.form['name']
+    phone = request.form['phone']
+    if len(phone) != 10 or not phone.isdigit():
+        return "<h1 style='text-align:center;'>Please Enter a Valid 10-Digit</h1><br><a href='/checkout' style='display:block; text-align:center;'>Back</a>"
+    return f"<h1 style='text-align:center; margin-top:100px;'>Order Placed {name}! </h1>"
+
 if __name__ == '__main__':
     app.run(debug=True)
 
